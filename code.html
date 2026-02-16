@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevGuard - Web3 Renewable Energy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00E5C4",
+                        "primary-hover": "#00CBB0",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#050D0E",
+                        "surface-dark": "#0B1617",
+                        "glass-dark": "rgba(255, 255, 255, 0.05)",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        };
+    </script>
+<style>.glass-panel {
+            background: rgba(11, 22, 23, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-effect {
+            box-shadow: 0 0 40px -10px rgba(0, 229, 196, 0.3);
+        }
+        .planet-glow {
+            background: radial-gradient(50% 50% at 50% 50%, rgba(0, 229, 196, 0.15) 0%, rgba(5, 13, 14, 0) 100%);
+        }@keyframes drawLine {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }.hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans antialiased selection:bg-primary selection:text-background-dark transition-colors duration-300">
+<nav class="fixed w-full z-50 top-0 left-0 transition-all duration-300 bg-background-light/90 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold">
+<svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"></path>
+</svg>
+</div>
+<span class="font-display font-bold text-xl tracking-tight">RevGuard</span>
+</div>
+<div class="hidden md:block">
+<div class="ml-10 flex items-baseline space-x-8">
+<a class="text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#">Home</a>
+<a class="text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#">Features</a>
+<a class="text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#">Pricing</a>
+<a class="text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#">Showcase</a>
+</div>
+</div>
+<div class="hidden md:block">
+<a class="bg-primary hover:bg-primary-hover text-background-dark font-semibold px-6 py-2.5 rounded-full text-sm transition-all shadow-[0_0_15px_rgba(0,229,196,0.4)] hover:shadow-[0_0_25px_rgba(0,229,196,0.6)]" href="#">
+                        Start Buying
+                    </a>
+</div>
+<div class="-mr-2 flex md:hidden">
+<button class="inline-flex items-center justify-center p-2 rounded-md text-slate-600 dark:text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none" type="button">
+<span class="sr-only">Open main menu</span>
+<span class="material-icons-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<div class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-radial from-primary/10 via-transparent to-transparent pointer-events-none opacity-50 dark:opacity-100"></div>
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 mb-8 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-medium text-slate-600 dark:text-gray-300 tracking-wide uppercase">Build your online identity today</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-display font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-gray-200 dark:to-gray-500">
+                Fueling the Future <br class="hidden md:block"/>
+                One Block at a Time
+            </h1>
+<p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600 dark:text-gray-400 leading-relaxed">
+                RevGuard is a blockchain-powered token designed to accelerate the global shift toward renewable energy. By holding and staking RGD, you directly support solar, wind, and EV infrastructures.
+            </p>
+<div class="mt-10 flex justify-center gap-4">
+<a class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-primary transition-all text-slate-600 dark:text-white" href="#">
+<i class="fab fa-telegram-plane"><span class="material-icons-outlined text-lg">send</span></i>
+</a>
+<a class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-primary transition-all text-slate-600 dark:text-white" href="#">
+<i class="fab fa-twitter"><span class="material-icons-outlined text-lg">close</span></i> 
+</a>
+<a class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-primary transition-all text-slate-600 dark:text-white" href="#">
+<i class="fab fa-discord"><span class="material-icons-outlined text-lg">discord</span></i>
+</a>
+</div>
+<div class="mt-20 pt-10 border-t border-slate-200 dark:border-white/5 relative">
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2 font-display font-bold text-xl"><span class="material-icons-outlined">hub</span> Sitemark</div>
+<div class="flex items-center gap-2 font-display font-bold text-xl"><span class="material-icons-outlined">change_history</span> Penta</div>
+<div class="flex items-center gap-2 font-display font-bold text-xl"><span class="material-icons-outlined">share</span> Network</div>
+<div class="flex items-center gap-2 font-display font-bold text-xl"><span class="material-icons-outlined">north_east</span> Nextmove</div>
+<div class="flex items-center gap-2 font-display font-bold text-xl"><span class="material-icons-outlined">layers</span> Border</div>
+</div>
+<div class="absolute -bottom-40 left-0 w-full h-40 bg-gradient-to-t from-primary/20 to-transparent blur-3xl opacity-30"></div>
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+</div>
+</div>
+</div>
+<section class="py-24 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<span class="text-primary text-xs font-bold tracking-wider uppercase border border-primary/20 px-3 py-1 rounded-full bg-primary/5">RevGuard AI</span>
+<h2 class="mt-4 text-3xl md:text-5xl font-display font-bold">Notes with an AI assistant</h2>
+<p class="mt-4 text-slate-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Reflect uses GPT-4 and Whisper from OpenAI to improve your writing, organize your thoughts, and act as your intellectual thought partner.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="group relative bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-2xl p-8 hover:border-primary/50 transition-all duration-300 overflow-hidden">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
+<span class="material-icons-outlined">person_add</span>
+</div>
+<h3 class="text-xl font-display font-semibold mb-2">Create your account</h3>
+<p class="text-sm text-slate-500 dark:text-gray-400 mb-8">Sign up easily and secure your profile in just a few steps.</p>
+<div class="bg-slate-100 dark:bg-black/40 rounded-lg p-4 border border-slate-200 dark:border-white/5">
+<div class="h-2 w-1/3 bg-slate-300 dark:bg-white/10 rounded mb-3"></div>
+<div class="h-8 w-full bg-slate-200 dark:bg-white/5 rounded mb-3 border border-slate-300 dark:border-white/5"></div>
+<div class="h-2 w-1/4 bg-slate-300 dark:bg-white/10 rounded mb-3"></div>
+<div class="h-8 w-full bg-slate-200 dark:bg-white/5 rounded mb-4 border border-slate-300 dark:border-white/5 flex items-center px-2">
+<div class="w-full flex gap-1">
+<div class="w-1 h-1 rounded-full bg-gray-500"></div><div class="w-1 h-1 rounded-full bg-gray-500"></div><div class="w-1 h-1 rounded-full bg-gray-500"></div>
+</div>
+</div>
+<button class="w-full py-2 bg-slate-300 dark:bg-white/10 rounded text-[10px] text-center text-slate-500 dark:text-gray-400">Create account</button>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-2xl p-8 hover:border-primary/50 transition-all duration-300">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
+<span class="material-icons-outlined">account_balance_wallet</span>
+</div>
+<h3 class="text-xl font-display font-semibold mb-2">Add in your wallet</h3>
+<p class="text-sm text-slate-500 dark:text-gray-400 mb-8">Deposit your crypto or make a transfer to start your trading.</p>
+<div class="flex justify-center items-end h-32 relative">
+<div class="w-32 h-24 bg-slate-100 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/10 flex items-center justify-center relative z-10">
+<div class="w-8 h-8 rounded-full bg-slate-800 dark:bg-black flex items-center justify-center text-white">
+<span class="material-icons-outlined text-sm">add</span>
+</div>
+</div>
+<div class="absolute top-4 w-24 h-20 bg-slate-200 dark:bg-white/5 rounded-xl border border-slate-300 dark:border-white/5 rotate-12 z-0 opacity-50"></div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-2xl p-8 hover:border-primary/50 transition-all duration-300">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
+<span class="material-icons-outlined">swap_horiz</span>
+</div>
+<h3 class="text-xl font-display font-semibold mb-2">Start selling or convert</h3>
+<p class="text-sm text-slate-500 dark:text-gray-400 mb-8">Enjoy the simplicity of a platform that makes every transaction seamless.</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+<div class="w-8 h-8 rounded-full bg-slate-300 dark:bg-white/10"></div>
+<div class="flex-1 space-y-1">
+<div class="w-2/3 h-2 rounded bg-slate-300 dark:bg-white/20"></div>
+<div class="w-1/2 h-2 rounded bg-slate-300 dark:bg-white/10"></div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 opacity-60">
+<div class="w-8 h-8 rounded-full bg-slate-300 dark:bg-white/10"></div>
+<div class="flex-1 space-y-1">
+<div class="w-2/3 h-2 rounded bg-slate-300 dark:bg-white/20"></div>
+<div class="w-1/2 h-2 rounded bg-slate-300 dark:bg-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-slate-200 dark:border-white/5">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-white flex-shrink-0">
+<span class="material-icons-outlined">verified_user</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm mb-1">Maximum Security</h4>
+<p class="text-xs text-slate-500 dark:text-gray-400">Your assets are protected with cutting-edge security protocols.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-white flex-shrink-0">
+<span class="material-icons-outlined">bolt</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm mb-1">Instant Transactions</h4>
+<p class="text-xs text-slate-500 dark:text-gray-400">Execute your transactions in real-time, without delays.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-white flex-shrink-0">
+<span class="material-icons-outlined">trending_down</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm mb-1">Optimized Fees</h4>
+<p class="text-xs text-slate-500 dark:text-gray-400">Benefit from some of the lowest fees on the market.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-white flex-shrink-0">
+<span class="material-icons-outlined">desktop_mac</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm mb-1">Premium Interface</h4>
+<p class="text-xs text-slate-500 dark:text-gray-400">An elegant, intuitive design that's easy to use.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-slate-50 dark:bg-black relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2">
+<span class="text-primary text-xs font-bold tracking-wider uppercase border border-primary/20 px-3 py-1 rounded-full bg-primary/5">RevGuard</span>
+<h2 class="mt-4 text-3xl md:text-5xl font-display font-bold leading-tight">Token Performance &amp; Market Analytics</h2>
+<p class="mt-6 text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Tracking price action, trading volume, liquidity, and volatility to gauge market sentiment and investor behavior.
+                    </p>
+<ul class="mt-8 space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-icons-outlined text-primary text-sm">check</span>
+<span class="text-sm text-slate-500 dark:text-gray-400">Track historical price charts.</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-icons-outlined text-primary text-sm">check</span>
+<span class="text-sm text-slate-500 dark:text-gray-400">Assess the ease of trading.</span>
+</li>
+</ul>
+<button class="mt-10 bg-primary hover:bg-primary-hover text-background-dark font-semibold px-8 py-3 rounded-full transition-all shadow-[0_0_20px_rgba(0,229,196,0.3)]">
+                        Start Buying
+                    </button>
+</div>
+<div class="lg:w-1/2 w-full">
+<div class="relative bg-slate-900 dark:bg-surface-dark border border-slate-700 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden group">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-medium text-white">Token Stats</h3>
+<button class="p-2 hover:bg-white/5 rounded-full text-gray-400">
+<span class="material-icons-outlined">more_horiz</span>
+</button>
+</div>
+<div class="h-64 w-full relative">
+<div class="absolute inset-0 flex flex-col justify-between text-[10px] text-gray-600 font-mono pointer-events-none">
+<span>60</span>
+<span>30</span>
+<span>15</span>
+<span>10</span>
+</div>
+<svg class="absolute inset-0 w-full h-full pt-2 pl-6" preserveAspectRatio="none" viewBox="0 0 400 200">
+<defs>
+<linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00E5C4" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#00E5C4" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,150 Q40,160 80,140 T160,150 T240,100 T320,60 T400,80" fill="url(#chartGradient)" stroke="none"></path>
+<path class="chart-line drop-shadow-[0_0_8px_rgba(0,229,196,0.8)]" d="M0,150 Q40,160 80,140 T160,150 T240,100 T320,60 T400,80" fill="none" stroke="#00E5C4" stroke-width="2"></path>
+<path d="M0,180 Q60,170 120,160 T220,170 T300,140 T400,120" fill="none" stroke="#ffffff" stroke-dasharray="4,4" stroke-opacity="0.2" stroke-width="1"></path>
+</svg>
+</div>
+<div class="absolute bottom-6 left-6 bg-slate-800 dark:bg-black/80 backdrop-blur-md border border-white/10 p-4 rounded-xl shadow-lg w-48 animate-[bounce_3s_infinite]">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Total Revenue</p>
+<p class="text-xl font-bold text-white mt-1">$1.89K</p>
+</div>
+<span class="bg-primary/20 text-primary text-[10px] px-1.5 py-0.5 rounded flex items-center">
+<span class="material-icons-outlined text-[10px] mr-0.5">arrow_upward</span> 4.5%
+                                </span>
+</div>
+<div class="w-full h-1 bg-white/10 rounded-full mt-3 overflow-hidden">
+<div class="w-2/3 h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+<div class="lg:w-1/2">
+<span class="text-primary text-xs font-bold tracking-wider uppercase border border-primary/20 px-3 py-1 rounded-full bg-primary/5">RevGuard</span>
+<h2 class="mt-4 text-3xl md:text-5xl font-display font-bold leading-tight">Tokenomics &amp; Supply Distribution</h2>
+<p class="mt-6 text-slate-600 dark:text-gray-400 leading-relaxed">
+                        Analyzing the total, circulating, and maximum supply, plus allocation schedules, to assess scarcity and long-term value drivers.
+                    </p>
+<div class="grid grid-cols-2 gap-8 mt-10">
+<div>
+<h3 class="text-4xl font-display font-bold text-primary">6M+</h3>
+<p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Market Cap</p>
+</div>
+<div>
+<h3 class="text-4xl font-display font-bold text-blue-400">2M+</h3>
+<p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Burned Tokens</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 w-full flex justify-center">
+<div class="relative w-80 h-80 lg:w-96 lg:h-96">
+<div class="absolute inset-0 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-surface-dark p-8 flex items-center justify-center shadow-2xl">
+<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#1e293b" stroke-width="10"></circle> 
+<circle class="drop-shadow-[0_0_10px_rgba(0,229,196,0.4)]" cx="50" cy="50" fill="transparent" r="40" stroke="#00E5C4" stroke-dasharray="180 251.2" stroke-dashoffset="0" stroke-width="10"></circle> 
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#3b82f6" stroke-dasharray="50 251.2" stroke-dashoffset="-185" stroke-width="10"></circle> 
+</svg>
+<div class="absolute text-center">
+<p class="text-3xl font-bold font-display">6M+</p>
+<p class="text-[10px] text-gray-400 uppercase">Total Supply</p>
+</div>
+<div class="absolute top-10 left-0 bg-white dark:bg-gray-800 px-2 py-1 rounded text-xs shadow-lg border border-slate-200 dark:border-white/10">
+<span class="block font-bold">2M+ Burned</span>
+</div>
+</div>
+<div class="absolute -bottom-10 left-1/2 -translate-x-1/2 flex gap-4 text-xs">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-slate-600 dark:text-gray-400">6M+</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<span class="text-slate-600 dark:text-gray-400">2M+</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-gray-600"></div>
+<span class="text-slate-600 dark:text-gray-400">1M+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-slate-50 dark:bg-black">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<span class="text-xs font-medium bg-slate-200 dark:bg-white/10 px-3 py-1 rounded-full text-slate-600 dark:text-gray-300">Our Blogs</span>
+<h2 class="mt-4 text-3xl md:text-5xl font-display font-bold">Latest Articles</h2>
+<p class="mt-4 text-slate-600 dark:text-gray-400">Stay informed with our most recent reports, market updates, and expert insights.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl h-48 mb-4">
+<img alt="Abstract blockchain visual" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaIQ1ZbPtG7rBW1z7tSc8VLp0Tw6GLJ3SAvBvFfkgqV5KbdFMFlbkWI_vatdcsAKPfzvPSw_rJRsg9jy9EzmlKrswyUJRGondl9XGDf-Rp98lXwRH_PDJDCy26_uVLLWJL4s-G9zIKOD2uL0xv6hb6YsyOAaPVWilSCs3xeKBlJ1ErZ0IsySPLmjyQP78ZGAjJitklnJKYcNpswujWF2dJrZuZ5HO3PdRyZZRAa7aq830v0RZzxYKkhrW0sEW87ezG3HuIVqq7ieY"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+</div>
+<span class="text-[10px] font-bold text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded mb-2 inline-block">Personal Finance</span>
+<h3 class="text-lg font-bold leading-snug group-hover:text-primary transition-colors">Smarter Finance Blog: Your Go-To Resource for Financial Mastery</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl h-48 mb-4">
+<img alt="Digital financial data visualization" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfq6zVTnBdy54dHCJhoQbuQPQy133ai4b5WHn-Z34ZWjYpYMETRH_PhRVlMepEqKYNqFa4f4-Opaxl1AZa0eut8zm-1t56Z-njuj7eSEhd1eF2hvOQj8D8ypvQkuokXR3Yu9nyjr7cLjcFi8y_yuWXFM9eGlIcbqqNVXDhIbVYMNoqtXSRS2cGN0UXrDq8G49rEzXJcV8pWQuCQ-hBGCnQ_BUqQezcT3ea9aZWtehBSe-hZHp5sGYqfE16WJwS9K8KlizOxRD7o7Q"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded mb-2 inline-block">Investing</span>
+<h3 class="text-lg font-bold leading-snug group-hover:text-primary transition-colors">Using AI-powered Enterprise Interfaces to Optimize Efficiency</h3>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl h-48 mb-4">
+<img alt="Technology hardware setup" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-FweJej74GFLpIdpJBokR9lGGiWLOg90Q6hskMIqEe8wBabmR0rDD1ybH39pCWPfO9X5IOv5D6vUYjVovOWiG8nJRgS8uDW6814YDQuNOZON3msan-cWBZHJdHaXjnhANYrqI17W365VeoiYd5LM8v9LRR_clc16j3DLdxu_vCbqq8ToTW1Dh7QZjOgYtEO_8GfAHElLAkpk87d5sE9DwYE-uSZg1lCljYGVlVodimk9JamnBd2HV_UaHHvqq4LgMciS_t2QkfOE"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+</div>
+<span class="text-[10px] font-bold text-purple-400 bg-purple-400/10 px-2 py-0.5 rounded mb-2 inline-block">Financial Technology</span>
+<h3 class="text-lg font-bold leading-snug group-hover:text-primary transition-colors">Bootstrapping New Venture: The Case for Going Back to Basics</h3>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row gap-16">
+<div class="lg:w-1/3">
+<span class="text-xs font-medium bg-slate-200 dark:bg-white/10 px-3 py-1 rounded-full text-slate-600 dark:text-gray-300">FAQ's</span>
+<h2 class="mt-4 text-4xl md:text-5xl font-display font-bold">Frequently Asked Questions</h2>
+<p class="mt-4 text-slate-600 dark:text-gray-400">Stay informed with our most recent reports, market updates, and expert insights.</p>
+</div>
+<div class="lg:w-2/3 space-y-4">
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">What is the core purpose of the Revguard Token (RGT)?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">How does the "revenue-backed" mechanism actually work?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">What is the token supply model for RGT?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">What utilities does the RGT token possess?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">How is the project ensuring transparency in the revenue reports?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 rounded-lg overflow-hidden">
+<button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+<span class="font-medium text-sm">Where can I buy and stake Revguard Tokens?</span>
+<span class="material-icons-outlined text-gray-400">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="relative rounded-3xl overflow-hidden bg-black border border-slate-800 py-24 px-8 text-center">
+<div class="absolute inset-0 bg-[linear-gradient(rgba(0,229,196,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(0,229,196,0.1)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20 pointer-events-none"></div>
+<div class="absolute inset-0 bg-radial-gradient from-primary/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-8">Connect RGY <br/> Community</h2>
+<form class="max-w-md mx-auto flex gap-2">
+<input class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary outline-none placeholder-gray-500" placeholder="Your email" type="email"/>
+<button class="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-primary transition-colors" type="submit">Sign up</button>
+</form>
+<p class="text-[10px] text-gray-500 mt-3">No credit card required • 7-days free trial</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="border-t border-slate-200 dark:border-white/5 py-16 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
+<div class="col-span-2 md:col-span-2">
+<div class="flex items-center gap-2 mb-8">
+<div class="w-6 h-6 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-xs">
+<svg fill="currentColor" height="14" viewBox="0 0 24 24" width="14"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"></path></svg>
+</div>
+<span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">RevGuard</span>
+</div>
+<div class="flex gap-4">
+<a class="text-gray-500 hover:text-primary transition-colors" href="#"><i class="fab fa-twitter"><span class="material-icons-outlined text-sm">close</span></i></a>
+<a class="text-gray-500 hover:text-primary transition-colors" href="#"><i class="fab fa-discord"><span class="material-icons-outlined text-sm">discord</span></i></a>
+<a class="text-gray-500 hover:text-primary transition-colors" href="#"><i class="fab fa-youtube"><span class="material-icons-outlined text-sm">play_arrow</span></i></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-xs uppercase mb-4 text-slate-900 dark:text-white">Product</h4>
+<ul class="space-y-2 text-xs text-slate-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Features</a></li>
+<li><a class="hover:text-primary" href="#">Integrations</a></li>
+<li><a class="hover:text-primary" href="#">Updates</a></li>
+<li><a class="hover:text-primary" href="#">FAQ</a></li>
+<li><a class="hover:text-primary" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-xs uppercase mb-4 text-slate-900 dark:text-white">Company</h4>
+<ul class="space-y-2 text-xs text-slate-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">About</a></li>
+<li><a class="hover:text-primary" href="#">Blog</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Manifesto</a></li>
+<li><a class="hover:text-primary" href="#">Press</a></li>
+<li><a class="hover:text-primary" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-xs uppercase mb-4 text-slate-900 dark:text-white">Resources</h4>
+<ul class="space-y-2 text-xs text-slate-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Examples</a></li>
+<li><a class="hover:text-primary" href="#">Community</a></li>
+<li><a class="hover:text-primary" href="#">Guides</a></li>
+<li><a class="hover:text-primary" href="#">Docs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-xs uppercase mb-4 text-slate-900 dark:text-white">Legal</h4>
+<ul class="space-y-2 text-xs text-slate-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="#">Privacy</a></li>
+<li><a class="hover:text-primary" href="#">Terms</a></li>
+<li><a class="hover:text-primary" href="#">Security</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-white/5 pt-8 text-center md:text-left">
+<p class="text-[10px] text-slate-400 dark:text-gray-600">© 2023 RevGuard Inc. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple dark mode toggle functionality for demo purposes
+        // In a real app, this would be more robust
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+            // Defaulting to dark for this specific landing page design match
+            document.documentElement.classList.add('dark') 
+        }
+    </script>
+
+</body></html>
