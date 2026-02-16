@@ -89,7 +89,8 @@ Komponen section utama ada di `src/lib/sections/landing/`:
 ### Install
 
 ```powershell
-cd D:\Codingan\svelte\balok
+git clone https://github.com/akwancakra/balok.git
+cd balok
 npm install
 ```
 
