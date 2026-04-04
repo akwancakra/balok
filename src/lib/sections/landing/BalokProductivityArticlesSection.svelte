@@ -18,49 +18,49 @@
 			tagClass: "text-blue-400 bg-blue-400/10",
 			title: "How high-performing teams use AI to plan and execute weekly goals",
 			alt: "Team planning workflow",
-			image: "/images/articles/team-productivity-ai-goals.png"
+			image: "/images/articles/articles-1%20(1).jpg"
 		},
 		{
 			tag: "AI Operations",
 			tagClass: "text-primary bg-primary/10",
 			title: "Designing AI workflows that reduce context switching across tools",
 			alt: "Performance dashboard interface",
-			image: "/images/articles/ai-operations-context-switching.png"
+			image: "/images/articles/articles-2%20(3).jpg"
 		},
 		{
 			tag: "Execution Culture",
 			tagClass: "text-purple-400 bg-purple-400/10",
 			title: "Simple operating systems that help teams ship consistently",
 			alt: "Workspace setup for focused work",
-			image: "/images/articles/execution-culture-consistency.png"
+			image: "/images/articles/articles-3%20(1).jpg"
 		},
 		{
 			tag: "Knowledge Systems",
 			tagClass: "text-emerald-400 bg-emerald-400/10",
 			title: "Building internal knowledge hubs your team will actually use",
 			alt: "Knowledge management board",
-			image: "/images/articles/knowledge-systems-hub.png"
+			image: "/images/articles/articles-4%20(1).jpg"
 		},
 		{
 			tag: "Leadership",
 			tagClass: "text-amber-400 bg-amber-400/10",
 			title: "Weekly leadership rituals that keep teams aligned and accountable",
 			alt: "Leadership sync meeting",
-			image: "/images/articles/leadership-weekly-rituals.png"
+			image: "/images/articles/articles-5%20(3).jpg"
 		},
 		{
 			tag: "Automation",
 			tagClass: "text-cyan-400 bg-cyan-400/10",
 			title: "Seven automations that save PM teams hours every week",
 			alt: "Automation workflow map",
-			image: "/images/articles/automation-pm-workflows.png"
+			image: "/images/articles/articles-6%20(3).jpg"
 		},
 		{
 			tag: "Focus",
 			tagClass: "text-rose-400 bg-rose-400/10",
 			title: "How to design a no-meeting workflow for deep work blocks",
 			alt: "Focused work setup",
-			image: "/images/articles/focus-no-meeting-deep-work.png"
+			image: "/images/articles/articles-7%20(3).jpg"
 		}
 	];
 

@@ -1,6 +1,5 @@
 <script lang="ts">
 import ArrowLeftRightIcon from "@lucide/svelte/icons/arrow-left-right";
-import PlusIcon from "@lucide/svelte/icons/plus";
 import UserPlusIcon from "@lucide/svelte/icons/user-plus";
 import WalletIcon from "@lucide/svelte/icons/wallet";
 import { revealOnce } from "$lib/actions/reveal-once";
@@ -23,97 +22,58 @@ import {
 				</p>
 			</div>
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all duration-300 overflow-hidden" style="--reveal-delay: 120ms;" use:revealOnce>
+				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all duration-300 overflow-hidden" style="--reveal-delay: 120ms;" use:revealOnce>
 					<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
-					<UserPlusIcon class="size-5" />
+						<UserPlusIcon class="size-5" />
 					</div>
 					<h3 class="text-xl font-display font-semibold mb-2 text-foreground">Start with AI brief</h3>
 					<p class="text-sm text-muted-foreground mb-8">Generate a clear project brief with goals, owner, and first milestones.</p>
-					<div class="rounded-lg border border-border bg-muted p-4 space-y-3">
-					<div class="flex items-center justify-between">
-						<div class="h-2 w-2/5 rounded bg-muted-foreground/30"></div>
-						<span class="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary">Draft ready</span>
-					</div>
-					<div class="rounded-md border border-border bg-background p-3 space-y-2">
-						<div class="h-2 w-3/4 rounded bg-muted-foreground/30"></div>
-						<div class="h-2 w-1/2 rounded bg-muted-foreground/20"></div>
-						<div class="h-2 w-2/3 rounded bg-muted-foreground/25"></div>
-					</div>
-					<div class="flex items-center gap-2">
-						<div class="w-6 h-6 rounded-full bg-primary/25"></div>
-						<div class="w-6 h-6 rounded-full bg-muted-foreground/30"></div>
-						<div class="w-6 h-6 rounded-full bg-muted-foreground/20"></div>
-						<div class="ml-auto text-xs text-muted-foreground">3 collaborators</div>
-					</div>
+					<div class="rounded-lg border border-border bg-muted overflow-hidden">
+						<img
+							src="/images/components/landing-page-card-1.png"
+							alt="AI-generated project brief preview with goals, milestones, and team collaborators"
+							class="w-full h-auto object-cover"
+							loading="lazy"
+							decoding="async"
+							width="1168"
+							height="784"
+						/>
 					</div>
 				</div>
-				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all duration-300" style="--reveal-delay: 200ms;" use:revealOnce>
+				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all duration-300" style="--reveal-delay: 200ms;" use:revealOnce>
 					<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
-					<WalletIcon class="size-5" />
+						<WalletIcon class="size-5" />
 					</div>
 					<h3 class="text-xl font-display font-semibold mb-2 text-foreground">Map your tool stack</h3>
 					<p class="text-sm text-muted-foreground mb-8">Visualize app connections so tasks, files, and updates stay centralized.</p>
-					<div class="h-36 rounded-xl border border-border bg-muted p-3">
-						<div class="h-full grid grid-cols-[1fr_110px] gap-3">
-							<div class="space-y-2">
-								<div class="rounded-md border border-border bg-background px-2 py-1.5 flex items-center gap-2">
-									<div class="w-2 h-2 rounded-full bg-primary"></div>
-									<div class="h-1.5 w-14 rounded bg-muted-foreground/25"></div>
-									<div class="ml-auto text-xs text-muted-foreground">Synced</div>
-								</div>
-								<div class="rounded-md border border-border bg-background px-2 py-1.5 flex items-center gap-2 opacity-90">
-									<div class="w-2 h-2 rounded-full bg-muted-foreground/60"></div>
-									<div class="h-1.5 w-12 rounded bg-muted-foreground/20"></div>
-									<div class="ml-auto text-xs text-muted-foreground">Live</div>
-								</div>
-								<div class="rounded-md border border-border bg-background px-2 py-1.5 flex items-center gap-2 opacity-80">
-									<div class="w-2 h-2 rounded-full bg-muted-foreground/60"></div>
-									<div class="h-1.5 w-16 rounded bg-muted-foreground/20"></div>
-									<div class="ml-auto text-xs text-muted-foreground">2-way</div>
-								</div>
-								<div class="pt-1 text-xs text-muted-foreground">5 tools connected</div>
-							</div>
-
-							<div class="relative rounded-lg border border-border bg-background overflow-hidden">
-								<div class="absolute inset-0 flex items-center justify-center">
-									<div class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary">
-										<PlusIcon class="size-3.5" />
-									</div>
-								</div>
-								<div class="absolute top-2 left-2 w-4 h-4 rounded bg-muted border border-border"></div>
-								<div class="absolute top-2 right-2 w-5 h-3 rounded-full bg-muted border border-border"></div>
-								<div class="absolute bottom-2 left-2 w-4 h-4 rounded-full bg-muted border border-border"></div>
-								<div class="absolute bottom-2 right-2 w-5 h-3 rounded bg-muted border border-border"></div>
-								<div class="absolute top-5 left-6 w-8 h-px bg-border"></div>
-								<div class="absolute top-5 right-6 w-8 h-px bg-border"></div>
-								<div class="absolute bottom-5 left-6 w-8 h-px bg-border"></div>
-								<div class="absolute bottom-5 right-6 w-8 h-px bg-border"></div>
-							</div>
-						</div>
+					<div class="rounded-xl border border-border bg-muted overflow-hidden">
+						<img
+							src="/images/components/landing-page-card-2.png"
+							alt="Connected tools list and hub diagram showing centralized integrations"
+							class="w-full h-auto object-cover"
+							loading="lazy"
+							decoding="async"
+							width="1168"
+							height="784"
+						/>
 					</div>
 				</div>
-				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-8 hover:border-primary/50 transition-all duration-300" style="--reveal-delay: 280ms;" use:revealOnce>
+				<div class="reveal-on-load group relative bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all duration-300" style="--reveal-delay: 280ms;" use:revealOnce>
 					<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-6">
-					<ArrowLeftRightIcon class="size-5" />
+						<ArrowLeftRightIcon class="size-5" />
 					</div>
 					<h3 class="text-xl font-display font-semibold mb-2 text-foreground">Run with autopilot rules</h3>
 					<p class="text-sm text-muted-foreground mb-8">Trigger repeatable actions when status, owners, or deadlines change.</p>
-					<div class="rounded-xl border border-border bg-muted p-3 space-y-2">
-					<div class="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2">
-						<div class="flex items-center gap-2">
-							<div class="w-2 h-2 rounded-full bg-primary"></div>
-							<span class="text-xs">When task is approved</span>
-						</div>
-						<span class="text-xs text-muted-foreground">Trigger</span>
-					</div>
-					<div class="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2">
-						<span class="text-xs">Assign reviewer + notify team</span>
-						<span class="text-xs text-muted-foreground">Action</span>
-					</div>
-					<div class="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 opacity-80">
-						<span class="text-xs">Update roadmap progress</span>
-						<span class="text-xs text-muted-foreground">Result</span>
-					</div>
+					<div class="rounded-xl border border-border bg-muted overflow-hidden">
+						<img
+							src="/images/components/landing-page-card-3.png"
+							alt="Automation rules: trigger, action, and result steps in a workflow"
+							class="w-full h-auto object-cover"
+							loading="lazy"
+							decoding="async"
+							width="1168"
+							height="784"
+						/>
 					</div>
 				</div>
 			</div>
