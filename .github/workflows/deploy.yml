@@ -1,0 +1,68 @@
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-balok
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install and build
+        env:
+          PUBLIC_SITE_URL: https://balok.akwancakra.my.id
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_PORT: ${{ secrets.VPS_SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          PORT="${SSH_PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Rsync to VPS
+        env:
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USER: ${{ secrets.VPS_USER }}
+          SSH_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          SSH_PORT: ${{ secrets.VPS_SSH_PORT }}
+        run: |
+          PORT="${SSH_PORT:-22}"
+          RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -p $PORT"
+          rsync -avz --delete -e "$RSYNC_RSH" ./build/ "$SSH_USER@$SSH_HOST:$SSH_PATH/build/"
+          rsync -avz -e "$RSYNC_RSH" \
+            ./package.json \
+            ./package-lock.json \
+            ./ecosystem.config.cjs \
+            "$SSH_USER@$SSH_HOST:$SSH_PATH/"
+
+      - name: Install production deps and reload PM2
+        env:
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USER: ${{ secrets.VPS_USER }}
+          SSH_PATH: ${{ secrets.VPS_DEPLOY_PATH }}
+          SSH_PORT: ${{ secrets.VPS_SSH_PORT }}
+        run: |
+          PORT="${SSH_PORT:-22}"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -p "$PORT" "$SSH_USER@$SSH_HOST" \
+            "set -e; cd '$SSH_PATH'; npm ci --omit=dev; pm2 reload ecosystem.config.cjs --only balok || pm2 start ecosystem.config.cjs; pm2 save"
