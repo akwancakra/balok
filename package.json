@@ -21,7 +21,8 @@
     "build": "vite build",
     "start": "node build",
     "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
+    "production:build": "npm ci && npm run build",
+    "prepare": "node -e \"const fs=require('fs'),path=require('path'),{execSync}=require('child_process');if(fs.existsSync(path.join('node_modules','@sveltejs','kit'))){execSync('npx svelte-kit sync',{stdio:'inherit'})}\"",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
