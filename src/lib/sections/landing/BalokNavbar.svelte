@@ -1,7 +1,7 @@
 <script lang="ts">
 import MenuIcon from "@lucide/svelte/icons/menu";
 import XIcon from "@lucide/svelte/icons/x";
-import { BalokLogoMark } from "$lib/components/brand";
+import { BalokBrandMark } from "$lib/components/brand";
 import { onMount } from "svelte";
 
 	type NavItem = { label: string; href: string };
@@ -87,9 +87,7 @@ import { onMount } from "svelte";
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="flex h-20 items-center justify-between">
 			<a class="flex flex-shrink-0 items-center gap-2" href="/">
-				<div class="flex h-8 w-8 items-center justify-center rounded bg-primary font-bold text-primary-foreground">
-					<BalokLogoMark class="size-[18px]" />
-				</div>
+				<BalokBrandMark variant="ui-sm" class="h-8 w-8 shrink-0 rounded-md object-cover" />
 				<span class="font-display text-xl font-bold tracking-tight">Balok</span>
 			</a>
 

@@ -2,7 +2,7 @@
 import GithubIcon from "@lucide/svelte/icons/github";
 import LinkedinIcon from "@lucide/svelte/icons/linkedin";
 import MailIcon from "@lucide/svelte/icons/mail";
-import { BalokLogoMark } from "$lib/components/brand";
+import { BalokBrandMark } from "$lib/components/brand";
 import { revealOnce } from "$lib/actions/reveal-once";
 
 	const currentYear = new Date().getFullYear();
@@ -12,11 +12,9 @@ import { revealOnce } from "$lib/actions/reveal-once";
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
 			<div class="reveal-on-load col-span-2 md:col-span-2" style="--reveal-delay: 70ms;" use:revealOnce>
-				<div class="flex items-center gap-2 mb-8">
-				<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold">
-					<BalokLogoMark class="size-[18px]" />
-				</div>
-				<span class="font-display font-bold text-lg tracking-tight text-foreground">Balok</span>
+				<div class="mb-8 flex items-center gap-2">
+					<BalokBrandMark variant="ui-sm" class="h-8 w-8 shrink-0 rounded-md object-cover" />
+					<span class="font-display text-lg font-bold tracking-tight text-foreground">Balok</span>
 				</div>
 				<div class="flex gap-4">
 				<a aria-label="GitHub" class="text-muted-foreground hover:text-primary transition-colors" href="https://github.com/akwancakra" rel="noopener noreferrer" target="_blank">
