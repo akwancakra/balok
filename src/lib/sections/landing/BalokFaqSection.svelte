@@ -4,7 +4,7 @@
 		AccordionContent,
 		AccordionItem,
 		AccordionTrigger
-	} from '$lib/components/ui/accordion/index.ts';
+	} from '$lib/components/ui/accordion';
 	import { revealOnce } from "$lib/actions/reveal-once";
 
 	const faqs = [
@@ -45,7 +45,7 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex flex-col lg:flex-row gap-16">
 			<div class="reveal-on-load lg:w-2/3" style="--reveal-delay: 80ms;" use:revealOnce>
-				<Accordion class="w-full space-y-3" collapsible={true} type="single" value="faq-1">
+				<Accordion class="w-full space-y-3" type="single" value="faq-1">
 					{#each faqs as faq, index}
 						<AccordionItem class="border border-border rounded-lg px-4 data-[state=open]:bg-muted/50 transition-colors" value={`faq-${index + 1}`}>
 							<AccordionTrigger class="text-foreground hover:text-primary no-underline hover:no-underline py-5">
