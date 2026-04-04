@@ -1,65 +1,68 @@
 # Balok
 
-Landing page marketing untuk **Balok AI** — workspace produktivitas berbasis AI yang menonjolkan deep work, alur kerja tim, dan integrasi alat dalam satu halaman yang cepat dan mudah dirawat.
+Marketing landing page for **Balok AI** — an AI-powered productivity workspace focused on deep work, team workflows, and tool integrations, delivered as a fast, maintainable single page.
 
 **Live:** [balok.akwancakra.my.id](https://balok.akwancakra.my.id)
 
 ---
 
-## Cuplikan
+## Preview
 
-<p align="center">
-  <img src="./static/images/balok-screenshot.png" alt="Cuplikan landing page Balok AI: hero dengan headline Do More Deep Work, navigasi, CTA Start Free dan View Demo, serta bar logo mitra" width="780" />
-</p>
-
-<p align="center"><em>Hero, navigasi, value proposition, dan social proof — dark mode dengan aksen brand.</em></p>
+<div align="center">
+  <img
+    width="780"
+    src="static/images/balok-screenshot.png"
+    alt="Balok AI landing page: hero with Do More Deep Work headline, navigation, Start Free and View Demo CTAs, partner logo bar"
+  />
+  <p><em>Hero, navigation, value proposition, and social proof — dark mode with brand accents.</em></p>
+</div>
 
 ---
 
-## Ringkasan proyek
+## Project overview
 
-| Aspek               | Detail                                                               |
-| ------------------- | -------------------------------------------------------------------- |
-| **Tipe**            | Single-page marketing (frontend-only, tanpa API backend di repo ini) |
-| **Entry**           | `src/routes/+page.svelte`                                            |
-| **Layout global**   | `src/routes/+layout.svelte`                                          |
-| **Aset statis**     | `static/` → dilayani dari root URL (`/images/...`)                   |
-| **Arsip non-aktif** | `code.html`, `src/lib/content/landing.html`                          |
+| Aspect | Detail |
+|--------|--------|
+| **Type** | Single-page marketing site (frontend-only; no backend API in this repo) |
+| **Entry** | `src/routes/+page.svelte` |
+| **Global layout** | `src/routes/+layout.svelte` |
+| **Static assets** | `static/` → served from site root (`/images/...`) |
+| **Inactive archive** | `code.html`, `src/lib/content/landing.html` |
 
-## Fitur utama
+## Features
 
-- Navbar responsif: transparan di atas, glass saat scroll, sembunyi saat scroll ke bawah / muncul saat scroll ke atas, menu mobile
-- Hero dengan visual ray-light, headline gradient, dual CTA (Start Free / View Demo)
-- Animasi reveal sekali saat masuk viewport (`reveal-once`)
-- Count-up untuk angka KPI
-- Form CTA email dengan toast (`svelte-sonner`), tanpa persistensi server
-- Carousel artikel dengan gambar lokal di `static/images/articles`
-- Section fitur workflow dengan ilustrasi kartu (`static/images/components/`)
-- Ikon brand SVG kustom
-- Gambar dengan perilaku anti-drag di mana relevan
+- Responsive navbar: transparent at top, glass blur on scroll, hide on scroll down / show on scroll up, mobile menu
+- Hero with ray-light visual, gradient headline, dual CTAs (Start Free / View Demo)
+- Reveal-on-first-view animations (`reveal-once`)
+- Count-up for headline KPI numbers
+- Email CTA form with toasts (`svelte-sonner`), no server persistence
+- Article carousel with local images under `static/images/articles`
+- Workflow feature section with card illustrations (`static/images/components/`)
+- Custom brand SVG icons
+- Anti-drag behavior on images where applicable
 
 ## Tech stack
 
 - **Framework:** SvelteKit 2, Svelte 5
-- **Bahasa:** TypeScript 5
+- **Language:** TypeScript 5
 - **Build:** Vite 7
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), `tw-animate-css`, token di `src/app.css`
-- **UI:** Bits UI, pola komponen shadcn-svelte
-- **Ikon:** Lucide (Svelte)
-- **Lainnya:** `mode-watcher`, `svelte-sonner`, `tailwind-merge` / `clsx` / `tailwind-variants`, `layerchart` (jika dipakai)
-- **Deploy:** `@sveltejs/adapter-node` → `node build` (lihat juga `ecosystem.config.cjs` untuk PM2 dan `deploy/nginx-balok.conf` untuk reverse proxy)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), `tw-animate-css`, tokens in `src/app.css`
+- **UI:** Bits UI, shadcn-svelte-style components
+- **Icons:** Lucide (Svelte)
+- **Other:** `mode-watcher`, `svelte-sonner`, `tailwind-merge` / `clsx` / `tailwind-variants`, `layerchart` (where used)
+- **Deploy:** `@sveltejs/adapter-node` → `node build` (see `ecosystem.config.cjs` for PM2 and `deploy/nginx-balok.conf` for reverse proxy)
 
-## Struktur folder (ringkas)
+## Folder structure (summary)
 
 ```text
 balok/
-├─ deploy/                 # contoh konfigurasi nginx
+├─ deploy/                 # sample nginx config
 ├─ docs/
 ├─ src/
 │  ├─ lib/
-│  │  ├─ actions/         # reveal-once, count-up, dll.
+│  │  ├─ actions/          # reveal-once, count-up, etc.
 │  │  ├─ components/       # brand, ui (bits-ui / shadcn)
-│  │  └─ sections/landing/ # blok halaman utama
+│  │  └─ sections/landing/ # main page sections
 │  ├─ routes/
 │  │  ├─ +layout.svelte
 │  │  └─ +page.svelte
@@ -67,16 +70,16 @@ balok/
 ├─ static/
 │  └─ images/
 │     ├─ articles/
-│     ├─ components/       # ilustrasi kartu workflow landing
+│     ├─ components/       # workflow card illustrations
 │     ├─ partners/
-│     └─ balok-screenshot.png   # cuplikan untuk README
-├─ ecosystem.config.cjs   # contoh PM2
+│     └─ balok-screenshot.png   # README preview
+├─ ecosystem.config.cjs    # sample PM2 config
 └─ README.md
 ```
 
-## Section landing
+## Landing sections
 
-Komponen di `src/lib/sections/landing/`:
+Components in `src/lib/sections/landing/`:
 
 - `BalokNavbar.svelte`
 - `BalokHero.svelte`
@@ -88,14 +91,14 @@ Komponen di `src/lib/sections/landing/`:
 - `BalokCommunityCtaSection.svelte`
 - `BalokFooter.svelte`
 
-## Memulai
+## Getting started
 
-### Prasyarat
+### Prerequisites
 
 - Node.js 20+
 - npm 10+
 
-### Install & dev
+### Install & development
 
 ```powershell
 git clone https://github.com/akwancakra/balok.git
@@ -104,7 +107,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`.
+Open `http://localhost:5173`.
 
 ### Build & preview
 
@@ -113,48 +116,48 @@ npm run build
 npm run preview
 ```
 
-## Skrip npm
+## npm scripts
 
-| Skrip                 | Fungsi                                  |
-| --------------------- | --------------------------------------- |
-| `npm run dev`         | Server pengembangan Vite                |
-| `npm run build`       | Build produksi                          |
-| `npm run preview`     | Pratinjau build produksi                |
-| `npm run start`       | Menjalankan adapter Node (`node build`) |
-| `npm run check`       | Diagnostik Svelte/TypeScript            |
-| `npm run check:watch` | `check` mode watch                      |
+| Script | Purpose |
+|--------|---------|
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview production build |
+| `npm run start` | Run Node adapter (`node build`) |
+| `npm run check` | Svelte / TypeScript diagnostics |
+| `npm run check:watch` | Diagnostics in watch mode |
 
-## Styling & token
+## Styling & tokens
 
-- Token semantic di `src/app.css` (`@theme inline`, variabel CSS).
-- Utamakan kelas seperti `bg-background`, `text-foreground`, `border-border`, `bg-primary`, dll.
-- Hindari warna hardcode lama (`background-light`, `surface-dark`, …).
+- Semantic tokens live in `src/app.css` (`@theme inline`, CSS variables).
+- Prefer classes such as `bg-background`, `text-foreground`, `border-border`, `bg-primary`, etc.
+- Avoid legacy hardcoded colors (`background-light`, `surface-dark`, …).
 
-## Utilitas UI & animasi
+## UI & animation utilities
 
-- **Reveal:** `src/lib/actions/reveal-once.ts` + kelas `.reveal-on-load` di `app.css`
+- **Reveal:** `src/lib/actions/reveal-once.ts` + `.reveal-on-load` in `app.css`
 - **Count-up:** `src/lib/actions/count-up.ts`
-- **Toast:** toaster global di `+layout.svelte` — `toast.success` / `toast.error`
+- **Toast:** global toaster in `+layout.svelte` — `toast.success` / `toast.error`
 
-## Konvensi aset
+## Asset conventions
 
-- File di `static/foo/bar.png` → URL `/foo/bar.png`
-- Artikel: `static/images/articles/`
-- Cuplikan README / marketing: `static/images/balok-screenshot.png`
+- File at `static/foo/bar.png` → URL `/foo/bar.png`
+- Articles: `static/images/articles/`
+- README / marketing screenshot: `static/images/balok-screenshot.png`
 - Workflow cards: `static/images/components/`
 
 ## CI/CD
 
-Workflow GitHub Actions (`.github/workflows/deploy.yml`): build pada push ke `main`, lalu deploy ke VPS via SSH. Variabel lingkungan build memakai `PUBLIC_SITE_URL` sesuai domain produksi.
+GitHub Actions workflow (`.github/workflows/deploy.yml`): build on push to `main`, then deploy to a VPS over SSH. Build uses `PUBLIC_SITE_URL` aligned with the production domain.
 
 ## Known issues
 
-`npm run check` dapat masih melaporkan hal berikut (perlu pembersihan terpisah):
+`npm run check` may still report:
 
-- `BalokFaqSection.svelte`: import `index.ts` non-relative; prop `collapsible` vs tipe Accordion
-- Peringatan: `chart-container.svelte` (`state_referenced_locally`)
+- `BalokFaqSection.svelte`: non-relative `index.ts` import; `collapsible` prop vs Accordion types
+- Warning: `chart-container.svelte` (`state_referenced_locally`)
 
-## Dokumentasi tambahan
+## Additional documentation
 
 - `docs/project-initialization.md`
 - `docs/project-structure.md`
