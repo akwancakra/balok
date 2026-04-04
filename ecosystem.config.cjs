@@ -9,7 +9,7 @@ module.exports = {
       exec_mode: "fork",
       env: {
         NODE_ENV: "production",
-        PORT: "4714",
+        PORT: "4174",
         HOST: "0.0.0.0",
         ORIGIN: "https://balok.akwancakra.my.id",
         ADDRESS_HEADER: "x-forwarded-for",
