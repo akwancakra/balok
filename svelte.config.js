@@ -1,11 +1,14 @@
-﻿import adapter from '@sveltejs/adapter-node';
+﻿import adapterNode from '@sveltejs/adapter-node';
+import adapterVercel from '@sveltejs/adapter-vercel';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	kit: {
-		adapter: adapter({
-			out: 'build'
-		})
+		adapter: process.env.VERCEL
+			? adapterVercel()
+			: adapterNode({
+					out: 'build'
+				})
 	}
 };
 export default config;
